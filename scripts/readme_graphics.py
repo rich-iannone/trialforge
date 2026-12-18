@@ -2,6 +2,8 @@
 # ruff: noqa: E501 (the SVG markup reads best a line per element)
 """Draws the README's figures into `assets/readme/`, a light and a dark SVG of each.
 
+The truth figure goes into `python/docs/assets/homepage/` as well, for the docs site's homepage.
+
 The figures: the wordmark over a swimmer plot of a study enrolling and running, one call
 building a whole study, a gallery of the thirteen archetypes, an oncology study's targets next
 to what it realized, and seeded defects being injected and found. A README image can't run a
@@ -29,7 +31,11 @@ import polars as pl
 
 import trialforge as tf
 
-OUT = Path(__file__).resolve().parent.parent / "assets" / "readme"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "assets" / "readme"
+# The figures the docs site's homepage shows too (it can only use files under its own assets/)
+SITE = ROOT / "python" / "docs" / "assets" / "homepage"
+ON_SITE = {"truth"}
 
 SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
@@ -1839,6 +1845,7 @@ def defects(t: dict) -> str:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    SITE.mkdir(parents=True, exist_ok=True)
     for name, draw in (
         ("hero", hero),
         ("pipeline", pipeline),
@@ -1847,11 +1854,11 @@ def main() -> None:
         ("defects", defects),
     ):
         for theme, t in THEMES.items():
-            path = OUT / f"{name}.{theme}.svg"
-            path.write_text(draw(t), encoding="utf-8")
-            print(
-                f"wrote {path.relative_to(OUT.parent.parent)} ({path.stat().st_size / 1024:.1f} KB)"
-            )
+            drawn = draw(t)
+            for folder in (OUT, SITE) if name in ON_SITE else (OUT,):
+                path = folder / f"{name}.{theme}.svg"
+                path.write_text(drawn, encoding="utf-8")
+                print(f"wrote {path.relative_to(ROOT)} ({path.stat().st_size / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":
