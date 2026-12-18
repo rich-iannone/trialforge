@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="458" viewBox="0 0 960 458" role="img" aria-label="Seeded defects in dirty = tf.study(&quot;parallel_continuous&quot;, n=300, seed=1, defects=&quot;realistic&quot;): one example of each of the 8 defect types injected, ae_end_before_start (×8), AE.AEENDTC 2025-02-20 → 2025-02-16, found by L1.ORDER, L2.ADAE; duplicate_seq (×2), CM.CMSEQ 2 → 1, found by L0.SEQ; out_of_ct (×6), LB.LBSPEC BLOOD → Blood, found by L0.CT; orphan_usubjid (×5), CM.USUBJID SIMPAR01-209004 → SIMPAR01-289004, found by L1.SUBJ; bad_study_day (×8), LB.LBDY 165 → 164, found by L1.DY; chg_mismatch (×4), ADLB.CHG 1.1 → 7.5, found by L2.BDS; missing_baseline (×1), ADLB.ABLFL Y → null, found by L2.BDS; trtemfl_wrong (×2), ADAE.TRTEMFL null → Y, found by L2.ADAE. Then the score: recall 100% (36 of 36 defects) and precision 100% (53 of 53 findings).">
+<title>Seeded defects in dirty = tf.study(&quot;parallel_continuous&quot;, n=300, seed=1, defects=&quot;realistic&quot;): one example of each of the 8 defect types injected, ae_end_before_start (×8), AE.AEENDTC 2025-02-20 → 2025-02-16, found by L1.ORDER, L2.ADAE; duplicate_seq (×2), CM.CMSEQ 2 → 1, found by L0.SEQ; out_of_ct (×6), LB.LBSPEC BLOOD → Blood, found by L0.CT; orphan_usubjid (×5), CM.USUBJID SIMPAR01-209004 → SIMPAR01-289004, found by L1.SUBJ; bad_study_day (×8), LB.LBDY 165 → 164, found by L1.DY; chg_mismatch (×4), ADLB.CHG 1.1 → 7.5, found by L2.BDS; missing_baseline (×1), ADLB.ABLFL Y → null, found by L2.BDS; trtemfl_wrong (×2), ADAE.TRTEMFL null → Y, found by L2.ADAE. Then the score: recall 100% (36 of 36 defects) and precision 100% (53 of 53 findings).</title>
+<style>
+text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+.draw { stroke-dasharray: 1 2; animation: draw var(--d, 0.6s) cubic-bezier(0.65, 0, 0.35, 1) var(--t, 0s) both; }
+@keyframes draw { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
+.rise { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--t, 0s) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.fade { animation: fade 0.8s ease-out var(--t, 0s) both; }
+@keyframes fade { from { opacity: 0; } }
+.loop { animation: var(--k) var(--c) linear infinite; }
+@keyframes inject0 { 0.00% { opacity: 0; } 3.67% { opacity: 0; } 5.33% { opacity: 1; } 90.67% { opacity: 1; } 92.33% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes caught0 { 0.00% { opacity: 0; } 36.00% { opacity: 0; } 37.33% { opacity: 1; } 90.67% { opacity: 1; } 92.00% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes inject1 { 0.00% { opacity: 0; } 7.33% { opacity: 0; } 9.00% { opacity: 1; } 90.67% { opacity: 1; } 92.33% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes caught1 { 0.00% { opacity: 0; } 37.33% { opacity: 0; } 38.67% { opacity: 1; } 90.67% { opacity: 1; } 92.00% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes inject2 { 0.00% { opacity: 0; } 11.00% { opacity: 0; } 12.67% { opacity: 1; } 90.67% { opacity: 1; } 92.33% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes caught2 { 0.00% { opacity: 0; } 38.67% { opacity: 0; } 40.00% { opacity: 1; } 90.67% { opacity: 1; } 92.00% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes inject3 { 0.00% { opacity: 0; } 14.67% { opacity: 0; } 16.33% { opacity: 1; } 90.67% { opacity: 1; } 92.33% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes caught3 { 0.00% { opacity: 0; } 40.00% { opacity: 0; } 41.33% { opacity: 1; } 90.67% { opacity: 1; } 92.00% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes inject4 { 0.00% { opacity: 0; } 18.33% { opacity: 0; } 20.00% { opacity: 1; } 90.67% { opacity: 1; } 92.33% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes caught4 { 0.00% { opacity: 0; } 41.33% { opacity: 0; } 42.67% { opacity: 1; } 90.67% { opacity: 1; } 92.00% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes inject5 { 0.00% { opacity: 0; } 22.00% { opacity: 0; } 23.67% { opacity: 1; } 90.67% { opacity: 1; } 92.33% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes caught5 { 0.00% { opacity: 0; } 42.67% { opacity: 0; } 44.00% { opacity: 1; } 90.67% { opacity: 1; } 92.00% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes inject6 { 0.00% { opacity: 0; } 25.67% { opacity: 0; } 27.33% { opacity: 1; } 90.67% { opacity: 1; } 92.33% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes caught6 { 0.00% { opacity: 0; } 44.00% { opacity: 0; } 45.33% { opacity: 1; } 90.67% { opacity: 1; } 92.00% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes inject7 { 0.00% { opacity: 0; } 29.33% { opacity: 0; } 31.00% { opacity: 1; } 90.67% { opacity: 1; } 92.33% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes caught7 { 0.00% { opacity: 0; } 45.33% { opacity: 0; } 46.67% { opacity: 1; } 90.67% { opacity: 1; } 92.00% { opacity: 0; } 100.00% { opacity: 0; } }
+@keyframes score { 0.00% { opacity: 0; } 48.00% { opacity: 0; } 50.67% { opacity: 1; } 90.67% { opacity: 1; } 93.33% { opacity: 0; } 100.00% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs></defs>
+<rect x="0.5" y="0.5" width="959" height="457" rx="14" fill="#ffffff" stroke="#e2e5ea"/>
+<text class="fade" x="32" y="42" font-size="17" font-weight="650" fill="#1c1f26">Seeded defects, every one found</text>
+<text class="fade" x="928" y="42" text-anchor="end" font-size="13" fill="#646b78">a verified study, corrupted on purpose</text>
+<text class="mono fade" x="32" y="74" font-size="13" fill="#1c1f26">dirty = tf.<tspan fill="#e0531f">study</tspan>(<tspan fill="#2f855a">&quot;parallel_continuous&quot;</tspan>, n=300, seed=1, defects=<tspan fill="#2f855a">&quot;realistic&quot;</tspan>)</text>
+<g class="fade"><rect x="32" y="100" width="676" height="332" rx="10" fill="#f6f7f9" stroke="#e2e5ea"/></g>
+<text x="48" y="124" font-size="10.5" fill="#a0a6b1" font-weight="650" letter-spacing="1" class="fade">DEFECT</text>
+<text x="220" y="124" font-size="10.5" fill="#a0a6b1" font-weight="650" letter-spacing="1" class="fade">VARIABLE</text>
+<text x="322" y="124" font-size="10.5" fill="#a0a6b1" font-weight="650" letter-spacing="1" class="fade">ORIGINAL</text>
+<text x="458" y="124" font-size="10.5" fill="#a0a6b1" font-weight="650" letter-spacing="1" class="fade">INJECTED</text>
+<text x="576" y="124" font-size="10.5" fill="#a0a6b1" font-weight="650" letter-spacing="1" class="fade">FOUND BY</text>
+<text class="mono" x="48" y="150" font-size="11.5" fill="#1c1f26" font-weight="600">ae_end_before_start</text>
+<text class="mono" x="204" y="150" font-size="11" fill="#a0a6b1" text-anchor="end">×8</text>
+<text class="mono" x="220" y="150" font-size="11.5" fill="#646b78">AE.AEENDTC</text>
+<text class="mono" x="322" y="150" font-size="11.5" fill="#646b78">2025-02-20</text>
+<g class="loop" style="--k:inject0;--c:15.0s"><line x1="320" y1="146" x2="393.5" y2="146" stroke="#c8235a" stroke-width="1.4"/><text class="mono" x="436" y="150" font-size="11.5" fill="#a0a6b1">→</text><rect x="453" y="136" width="79.5" height="19" rx="4" fill="#c8235a" fill-opacity="0.12"/><text class="mono" x="458" y="150" font-size="11.5" fill="#1c1f26" font-weight="650"><tspan fill="#c8235a">2025-02-16</tspan></text></g>
+<g class="loop" style="--k:caught0;--c:15.0s"><path d="M576,146 l3.5,3.5 l6.5,-7" fill="none" stroke="#2f8a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text class="mono" x="592" y="150" font-size="10.5" fill="#2f8a46">L1.ORDER L2.ADAE</text></g>
+<line x1="44" y1="163" x2="696" y2="163" stroke="#e2e5ea"/>
+<text class="mono" x="48" y="184" font-size="11.5" fill="#1c1f26" font-weight="600">duplicate_seq</text>
+<text class="mono" x="204" y="184" font-size="11" fill="#a0a6b1" text-anchor="end">×2</text>
+<text class="mono" x="220" y="184" font-size="11.5" fill="#646b78">CM.CMSEQ</text>
+<text class="mono" x="322" y="184" font-size="11.5" fill="#646b78">2</text>
+<g class="loop" style="--k:inject1;--c:15.0s"><line x1="320" y1="180" x2="330.9" y2="180" stroke="#c8235a" stroke-width="1.4"/><text class="mono" x="436" y="184" font-size="11.5" fill="#a0a6b1">→</text><rect x="453" y="170" width="16.9" height="19" rx="4" fill="#c8235a" fill-opacity="0.12"/><text class="mono" x="458" y="184" font-size="11.5" fill="#1c1f26" font-weight="650"><tspan fill="#c8235a">1</tspan></text></g>
+<g class="loop" style="--k:caught1;--c:15.0s"><path d="M576,180 l3.5,3.5 l6.5,-7" fill="none" stroke="#2f8a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text class="mono" x="592" y="184" font-size="10.5" fill="#2f8a46">L0.SEQ</text></g>
+<line x1="44" y1="197" x2="696" y2="197" stroke="#e2e5ea"/>
+<text class="mono" x="48" y="218" font-size="11.5" fill="#1c1f26" font-weight="600">out_of_ct</text>
+<text class="mono" x="204" y="218" font-size="11" fill="#a0a6b1" text-anchor="end">×6</text>
+<text class="mono" x="220" y="218" font-size="11.5" fill="#646b78">LB.LBSPEC</text>
+<text class="mono" x="322" y="218" font-size="11.5" fill="#646b78">BLOOD</text>
+<g class="loop" style="--k:inject2;--c:15.0s"><line x1="320" y1="214" x2="358.8" y2="214" stroke="#c8235a" stroke-width="1.4"/><text class="mono" x="436" y="218" font-size="11.5" fill="#a0a6b1">→</text><rect x="453" y="204" width="44.8" height="19" rx="4" fill="#c8235a" fill-opacity="0.12"/><text class="mono" x="458" y="218" font-size="11.5" fill="#1c1f26" font-weight="650"><tspan fill="#c8235a">Blood</tspan></text></g>
+<g class="loop" style="--k:caught2;--c:15.0s"><path d="M576,214 l3.5,3.5 l6.5,-7" fill="none" stroke="#2f8a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text class="mono" x="592" y="218" font-size="10.5" fill="#2f8a46">L0.CT</text></g>
+<line x1="44" y1="231" x2="696" y2="231" stroke="#e2e5ea"/>
+<text class="mono" x="48" y="252" font-size="11.5" fill="#1c1f26" font-weight="600">orphan_usubjid</text>
+<text class="mono" x="204" y="252" font-size="11" fill="#a0a6b1" text-anchor="end">×5</text>
+<text class="mono" x="220" y="252" font-size="11.5" fill="#646b78">CM.USUBJID</text>
+<text class="mono" x="322" y="252" font-size="11.5" fill="#646b78">SIMPAR01-209004</text>
+<g class="loop" style="--k:inject3;--c:15.0s"><line x1="320" y1="248" x2="428.2" y2="248" stroke="#c8235a" stroke-width="1.4"/><text class="mono" x="436" y="252" font-size="11.5" fill="#a0a6b1">→</text><rect x="453" y="238" width="114.2" height="19" rx="4" fill="#c8235a" fill-opacity="0.12"/><text class="mono" x="458" y="252" font-size="11.5" fill="#1c1f26" font-weight="650"><tspan fill="#c8235a">SIMPAR01-289004</tspan></text></g>
+<g class="loop" style="--k:caught3;--c:15.0s"><path d="M576,248 l3.5,3.5 l6.5,-7" fill="none" stroke="#2f8a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text class="mono" x="592" y="252" font-size="10.5" fill="#2f8a46">L1.SUBJ</text></g>
+<line x1="44" y1="265" x2="696" y2="265" stroke="#e2e5ea"/>
+<text class="mono" x="48" y="286" font-size="11.5" fill="#1c1f26" font-weight="600">bad_study_day</text>
+<text class="mono" x="204" y="286" font-size="11" fill="#a0a6b1" text-anchor="end">×8</text>
+<text class="mono" x="220" y="286" font-size="11.5" fill="#646b78">LB.LBDY</text>
+<text class="mono" x="322" y="286" font-size="11.5" fill="#646b78">165</text>
+<g class="loop" style="--k:inject4;--c:15.0s"><line x1="320" y1="282" x2="344.9" y2="282" stroke="#c8235a" stroke-width="1.4"/><text class="mono" x="436" y="286" font-size="11.5" fill="#a0a6b1">→</text><rect x="453" y="272" width="30.9" height="19" rx="4" fill="#c8235a" fill-opacity="0.12"/><text class="mono" x="458" y="286" font-size="11.5" fill="#1c1f26" font-weight="650"><tspan fill="#c8235a">164</tspan></text></g>
+<g class="loop" style="--k:caught4;--c:15.0s"><path d="M576,282 l3.5,3.5 l6.5,-7" fill="none" stroke="#2f8a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text class="mono" x="592" y="286" font-size="10.5" fill="#2f8a46">L1.DY</text></g>
+<line x1="44" y1="299" x2="696" y2="299" stroke="#e2e5ea"/>
+<text class="mono" x="48" y="320" font-size="11.5" fill="#1c1f26" font-weight="600">chg_mismatch</text>
+<text class="mono" x="204" y="320" font-size="11" fill="#a0a6b1" text-anchor="end">×4</text>
+<text class="mono" x="220" y="320" font-size="11.5" fill="#646b78">ADLB.CHG</text>
+<text class="mono" x="322" y="320" font-size="11.5" fill="#646b78">1.1</text>
+<g class="loop" style="--k:inject5;--c:15.0s"><line x1="320" y1="316" x2="344.9" y2="316" stroke="#c8235a" stroke-width="1.4"/><text class="mono" x="436" y="320" font-size="11.5" fill="#a0a6b1">→</text><rect x="453" y="306" width="30.9" height="19" rx="4" fill="#c8235a" fill-opacity="0.12"/><text class="mono" x="458" y="320" font-size="11.5" fill="#1c1f26" font-weight="650"><tspan fill="#c8235a">7.5</tspan></text></g>
+<g class="loop" style="--k:caught5;--c:15.0s"><path d="M576,316 l3.5,3.5 l6.5,-7" fill="none" stroke="#2f8a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text class="mono" x="592" y="320" font-size="10.5" fill="#2f8a46">L2.BDS</text></g>
+<line x1="44" y1="333" x2="696" y2="333" stroke="#e2e5ea"/>
+<text class="mono" x="48" y="354" font-size="11.5" fill="#1c1f26" font-weight="600">missing_baseline</text>
+<text class="mono" x="204" y="354" font-size="11" fill="#a0a6b1" text-anchor="end">×1</text>
+<text class="mono" x="220" y="354" font-size="11.5" fill="#646b78">ADLB.ABLFL</text>
+<text class="mono" x="322" y="354" font-size="11.5" fill="#646b78">Y</text>
+<g class="loop" style="--k:inject6;--c:15.0s"><line x1="320" y1="350" x2="330.9" y2="350" stroke="#c8235a" stroke-width="1.4"/><text class="mono" x="436" y="354" font-size="11.5" fill="#a0a6b1">→</text><rect x="453" y="340" width="37.8" height="19" rx="4" fill="#c8235a" fill-opacity="0.12"/><text class="mono" x="458" y="354" font-size="11.5" fill="#1c1f26" font-weight="650"><tspan fill="#c8235a">null</tspan></text></g>
+<g class="loop" style="--k:caught6;--c:15.0s"><path d="M576,350 l3.5,3.5 l6.5,-7" fill="none" stroke="#2f8a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text class="mono" x="592" y="354" font-size="10.5" fill="#2f8a46">L2.BDS</text></g>
+<line x1="44" y1="367" x2="696" y2="367" stroke="#e2e5ea"/>
+<text class="mono" x="48" y="388" font-size="11.5" fill="#1c1f26" font-weight="600">trtemfl_wrong</text>
+<text class="mono" x="204" y="388" font-size="11" fill="#a0a6b1" text-anchor="end">×2</text>
+<text class="mono" x="220" y="388" font-size="11.5" fill="#646b78">ADAE.TRTEMFL</text>
+<text class="mono" x="322" y="388" font-size="11.5" fill="#646b78">null</text>
+<g class="loop" style="--k:inject7;--c:15.0s"><line x1="320" y1="384" x2="351.8" y2="384" stroke="#c8235a" stroke-width="1.4"/><text class="mono" x="436" y="388" font-size="11.5" fill="#a0a6b1">→</text><rect x="453" y="374" width="16.9" height="19" rx="4" fill="#c8235a" fill-opacity="0.12"/><text class="mono" x="458" y="388" font-size="11.5" fill="#1c1f26" font-weight="650"><tspan fill="#c8235a">Y</tspan></text></g>
+<g class="loop" style="--k:caught7;--c:15.0s"><path d="M576,384 l3.5,3.5 l6.5,-7" fill="none" stroke="#2f8a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text class="mono" x="592" y="388" font-size="10.5" fill="#2f8a46">L2.ADAE</text></g>
+<g class="loop" style="--k:score;--c:15.0s"><rect x="728" y="100" width="200" height="332" rx="10" fill="#f6f7f9" stroke="#e2e5ea"/>
+<text class="mono" x="744" y="124" font-size="10.5" fill="#646b78">dirty.score(dirty.verify())</text>
+<text x="744" y="176" font-size="12.5" fill="#646b78">recall</text>
+<text x="744" y="216" font-size="38" font-weight="750" fill="#2f8a46">100%</text>
+<text x="744" y="236" font-size="11.5" fill="#646b78">36 of 36 defects found</text>
+<text x="744" y="288" font-size="12.5" fill="#646b78">precision</text>
+<text x="744" y="328" font-size="38" font-weight="750" fill="#2f8a46">100%</text>
+<text x="744" y="348" font-size="11.5" fill="#646b78">53 of 53 findings real</text>
+<text x="744" y="416" font-size="10.5" fill="#a0a6b1">8 defect types, realistic profile</text>
+</g>
+</svg>
