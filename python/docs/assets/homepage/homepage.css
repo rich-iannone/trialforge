@@ -1,0 +1,767 @@
+/* The homepage's showcase (with assets/homepage/homepage.js and backdrop.js) */
+
+/* (The colors of the README's figures: ember for "forge" in the wordmark, steel beside it, and
+   a deeper ember for the accent, which white text goes on) */
+.gd-homepage {
+  --gdh-accent: #c4461a;
+  --gdh-accent-hover: #a33a15;
+  --gdh-accent-soft: rgba(224, 83, 31, 0.08);
+  --gdh-accent-line: rgba(224, 83, 31, 0.4);
+  --gdh-ember: #e0531f;
+  --gdh-steel: #3f72b5;
+  --gdh-surface: var(--gd-bg-secondary, #f7f7f9);
+  --gdh-border: var(--gd-border-color, #e3e3e8);
+  --gdh-muted: var(--gd-text-muted, #6c6c78);
+  --gdh-radius: 12px;
+}
+
+/* The hero's animated backdrop (backdrop.js): across the page, from under the navbar to below the
+   hero (fading out there), behind the page's content */
+
+.gd-homepage .gd-hero > #gdh-backdrop {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.gd-homepage .gd-hero > #gdh-backdrop.gdh-on {
+  opacity: 1;
+}
+
+/* (In dark mode, the page's background is <html>'s alone, so that the backdrop shows over it) */
+body.quarto-dark.gd-homepage,
+body.quarto-dark.gd-homepage :is(#quarto-content, main.content, #quarto-document-content) {
+  background-color: transparent;
+}
+
+@media print {
+  .gd-homepage .gd-hero > #gdh-backdrop {
+    display: none;
+  }
+}
+
+.gd-homepage .gd-hero-name {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+/* (homepage.js wraps "forge" in the name) */
+.gd-homepage .gdh-forge {
+  color: var(--gdh-ember);
+}
+
+.gd-homepage .gd-hero-tagline {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* The lead and the calls to action (the links' rules start with `.gd-homepage a`, to win over the
+   dark theme's color for links in paragraphs) */
+
+.gd-homepage #quarto-document-content > p:first-of-type {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.gdh-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.4rem 0 2rem;
+}
+
+.gdh-cta > p {
+  display: contents;
+}
+
+.gd-homepage a.gdh-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.05rem;
+  border: 1px solid var(--gdh-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gd-bg-primary, #fff) 80%, transparent);
+  color: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+}
+
+.gd-homepage a.gdh-btn:hover {
+  border-color: var(--gdh-accent);
+  color: inherit;
+  transform: translateY(-1px);
+}
+
+.gd-homepage a.gdh-btn-primary {
+  background: var(--gdh-accent);
+  border-color: var(--gdh-accent);
+  color: #fff;
+}
+
+.gd-homepage a.gdh-btn-primary:hover {
+  background: var(--gdh-accent-hover);
+  border-color: var(--gdh-accent-hover);
+  color: #fff;
+}
+
+.gdh-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px dashed var(--gdh-border);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.gd-homepage .gdh-install code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: 0.9em;
+}
+
+.gdh-install:hover,
+.gdh-install.gdh-copied {
+  border-color: var(--gdh-accent);
+}
+
+.gdh-install .bi,
+.gdh-prompt {
+  color: var(--gdh-muted);
+}
+
+.gdh-copied .bi {
+  color: var(--gdh-accent);
+}
+
+/* The numbers: counted up when they come into view */
+
+.gdh-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 2.4rem;
+  padding: 0.9rem 0.6rem;
+  border: 1px solid var(--gdh-border);
+  border-radius: var(--gdh-radius);
+  background: color-mix(in srgb, var(--gdh-surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.gdh-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gdh-stat + .gdh-stat {
+  border-left: 1px solid var(--gdh-border);
+}
+
+.gdh-stat-num {
+  color: var(--gdh-accent);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gdh-stat-label {
+  color: var(--gdh-muted);
+  font-size: 0.82rem;
+}
+
+/* The section headings */
+
+.gd-homepage h2.gdh-heading {
+  margin-top: 3.2rem;
+  border-bottom: none;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.gd-homepage h2.gdh-heading::after {
+  content: "";
+  display: block;
+  width: 2.4rem;
+  height: 3px;
+  margin-top: 0.45rem;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--gdh-ember) 70%, var(--gdh-steel) 70%);
+}
+
+.gdh-more {
+  display: inline-block;
+  margin-right: 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* The stepper and the switches: tabs (or chips) over panels */
+
+.gdh-stepper,
+.gdh-switch {
+  margin: 1.2rem 0 1rem;
+}
+
+.gdh-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  padding: 0.3rem;
+  border: 1px solid var(--gdh-border);
+  border-radius: 999px;
+  background: var(--gdh-surface);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gdh-tab {
+  position: relative;
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: max-content;
+  padding: 0.45rem 0.8rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gdh-muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.gdh-tab:hover {
+  color: var(--gd-text-primary, #222);
+}
+
+.gdh-tab:focus-visible,
+.gdh-chip:focus-visible {
+  outline: 2px solid var(--gdh-accent);
+  outline-offset: 1px;
+}
+
+.gdh-tab-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.gdh-tab.gdh-done .gdh-tab-num {
+  border-color: var(--gdh-accent-line);
+  color: var(--gdh-accent);
+}
+
+.gdh-tab[aria-selected="true"] {
+  background: var(--gd-bg-primary, #fff);
+  color: var(--gd-text-primary, #222);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.gdh-tab[aria-selected="true"] .gdh-tab-num {
+  border-color: var(--gdh-accent);
+  background: var(--gdh-accent);
+  color: #fff;
+}
+
+.gdh-tab-progress {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gdh-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+
+.gdh-playing .gdh-tab[aria-selected="true"] .gdh-tab-progress {
+  opacity: 0.7;
+  animation: gdh-progress var(--gdh-dwell, 5s) linear forwards;
+}
+
+@keyframes gdh-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.gdh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.gdh-chip {
+  padding: 0.32rem 0.85rem;
+  border: 1px solid var(--gdh-border);
+  border-radius: 999px;
+  background: var(--gd-bg-primary, #fff);
+  color: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.gdh-chip:hover {
+  border-color: var(--gdh-accent);
+}
+
+.gdh-chip[aria-selected="true"] {
+  border-color: var(--gdh-accent);
+  background: var(--gdh-accent);
+  color: #fff;
+}
+
+/* The panels are stacked in one place, so that each is laid out all along (and its tables at their
+   width); the stepper is as tall as the one shown. The others are see-through and inert */
+
+.gdh-panels {
+  position: relative;
+  overflow: hidden;
+  transition: height 0.35s ease;
+}
+
+.gdh-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.gdh-ready .gdh-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gdh-ready .gdh-panel.gdh-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 1;
+}
+
+.gdh-panel > p {
+  margin-bottom: 0.8rem;
+  color: var(--gdh-muted);
+}
+
+.gdh-panel .cell {
+  border: 1px solid var(--gdh-border);
+  border-radius: var(--gdh-radius);
+  overflow: hidden;
+  background: var(--gd-bg-primary, #fff);
+}
+
+/* (A margin, not padding, around the output: tables are scaled to the output's width) */
+.gdh-panel .cell-output-display,
+.gdh-panel .cell-output-stdout {
+  margin: 1rem 1rem 0.6rem;
+  overflow-x: auto;
+}
+
+/* (Text output, such as a study's description, wraps rather than scrolls, on the cell's background
+   in both themes) */
+.gdh-panel .cell-output-display pre,
+.gdh-panel .cell-output-display pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gdh-panel .cell-output-display pre {
+  background: none;
+}
+
+.gdh-panel .cell-output-display.scale-to-fit {
+  width: auto;
+}
+
+.gdh-panel .cell-output-stdout pre {
+  max-height: 22rem;
+  margin: 0;
+  overflow-y: auto;
+  border: none;
+  background: none;
+}
+
+.gdh-panel .cell-code {
+  position: relative;
+  margin: 0;
+  border-radius: 0;
+}
+
+.gdh-stepper .gdh-panel .cell-code {
+  border-top: 1px solid var(--gdh-border);
+}
+
+.gdh-switch .gdh-panel .cell-code {
+  border-bottom: 1px solid var(--gdh-border);
+}
+
+.gdh-panel .cell-code pre {
+  max-height: 15.5rem;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  overflow-y: auto;
+}
+
+.gdh-panel .cell-code pre code {
+  display: block;
+  min-width: max-content;
+}
+
+.gdh-panel .cell-code pre code > span {
+  display: block;
+  margin-left: -0.6rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid transparent;
+}
+
+.gdh-panel .cell-code pre code > span.gdh-new {
+  border-left-color: var(--gdh-accent);
+  background: var(--gdh-accent-soft);
+}
+
+.gdh-panel .cell-code pre code > span.gdh-folded {
+  display: none;
+}
+
+.gdh-panel .cell-code pre code > span.gdh-fold-mark {
+  height: 1.5em;
+  overflow: hidden;
+  color: transparent;
+  cursor: pointer;
+  user-select: none;
+}
+
+.gdh-panel .cell-code pre code > span.gdh-fold-mark * {
+  color: transparent !important;
+}
+
+.gdh-panel .cell-code pre code > span.gdh-fold-mark::before {
+  content: "⋯ " attr(data-fold);
+  display: block;
+  color: var(--gdh-muted);
+  font-style: italic;
+}
+
+.gdh-panel .cell-code pre code > span.gdh-fold-mark:hover::before,
+.gdh-panel .cell-code pre code > span.gdh-fold-mark:focus-visible::before {
+  color: var(--gdh-accent);
+}
+
+.gdh-panel .cell-code pre code > span.gdh-fold-mark:focus-visible {
+  outline: 2px solid var(--gdh-accent);
+  outline-offset: -2px;
+}
+
+.gdh-new-count {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.9rem;
+  z-index: 2;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--gdh-accent);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Code that isn't run (the R and the command line), and the text it prints */
+
+.gdh-panel > div.sourceCode {
+  margin: 0;
+  border: 1px solid var(--gdh-border);
+  border-radius: 0;
+}
+
+.gdh-panel > div.sourceCode:first-of-type {
+  border-radius: var(--gdh-radius) var(--gdh-radius) 0 0;
+}
+
+.gdh-panel > div.sourceCode:last-of-type {
+  border-radius: 0 0 var(--gdh-radius) var(--gdh-radius);
+}
+
+.gdh-panel > div.sourceCode:only-of-type {
+  border-radius: var(--gdh-radius);
+}
+
+.gdh-panel > div.sourceCode + div.sourceCode {
+  border-top: none;
+}
+
+.gdh-panel > div.sourceCode pre {
+  margin: 0;
+  border: none;
+  border-radius: inherit;
+}
+
+/* (What the code prints, as a plain block under it) */
+.gdh-panel > div.sourceCode:has(+ pre) {
+  border-radius: var(--gdh-radius) var(--gdh-radius) 0 0;
+}
+
+.gdh-panel > div.sourceCode + pre {
+  margin: 0;
+  padding: 1rem 1rem 0.6rem;
+  border: 1px solid var(--gdh-border);
+  border-top: none;
+  border-radius: 0 0 var(--gdh-radius) var(--gdh-radius);
+  background: var(--gd-bg-primary, #fff);
+}
+
+/* A figure from the README (scripts/readme_graphics.py), in the theme's colors */
+
+.gdh-figure {
+  margin: 1.2rem 0 1.4rem;
+}
+
+.gdh-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gdh-figure .gdh-dark {
+  display: none;
+}
+
+/* The features */
+
+.gdh-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 1rem;
+}
+
+.gdh-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.15rem 0.9rem;
+  border: 1px solid var(--gdh-border);
+  border-radius: var(--gdh-radius);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.gdh-card:hover {
+  border-color: var(--gdh-accent-line);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.gdh-card > p {
+  margin-bottom: 0.6rem;
+  font-size: 0.93rem;
+}
+
+.gdh-card > p:last-child {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+.gdh-card > p:last-child a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gd-homepage .gdh-card h4 {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.gdh-card-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 10px;
+  background: var(--gdh-accent-soft);
+  color: var(--gdh-accent);
+  font-size: 1.15rem;
+}
+
+/* Getting started, with the main parts of the docs beside it */
+
+.gdh-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.gdh-start-text > :last-child {
+  margin-bottom: 0;
+}
+
+.gdh-start-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 12rem;
+  margin-right: 1rem;
+}
+
+.gdh-start-links > p {
+  display: contents;
+}
+
+.gd-homepage .gdh-start-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--gdh-border);
+  border-radius: 10px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.gd-homepage .gdh-start-links a:hover {
+  border-color: var(--gdh-accent);
+  transform: translateX(2px);
+}
+
+.gdh-start-links .bi {
+  color: var(--gdh-accent);
+}
+
+/* Dark mode */
+
+body.quarto-dark.gd-homepage,
+html.quarto-dark .gd-homepage {
+  --gdh-accent: #c4461a;
+  --gdh-accent-hover: #d9581f;
+  --gdh-accent-soft: rgba(255, 138, 80, 0.14);
+  --gdh-accent-line: rgba(255, 138, 80, 0.5);
+  --gdh-ember: #ff8a50;
+  --gdh-steel: #79a8f0;
+  --gdh-surface: var(--gd-bg-secondary, #1d1f24);
+  --gdh-border: var(--gd-border-color, #33363d);
+}
+
+body.quarto-dark .gdh-stat-num,
+html.quarto-dark .gdh-stat-num,
+body.quarto-dark .gdh-card-icon,
+html.quarto-dark .gdh-card-icon,
+body.quarto-dark .gdh-start-links .bi,
+html.quarto-dark .gdh-start-links .bi {
+  color: var(--gdh-ember);
+}
+
+body.quarto-dark .gdh-figure .gdh-light,
+html.quarto-dark .gdh-figure .gdh-light {
+  display: none;
+}
+
+body.quarto-dark .gdh-figure .gdh-dark,
+html.quarto-dark .gdh-figure .gdh-dark {
+  display: block;
+}
+
+body.quarto-dark .gdh-tab[aria-selected="true"],
+html.quarto-dark .gdh-tab[aria-selected="true"] {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+body.quarto-dark .gdh-card:hover,
+html.quarto-dark .gdh-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gdh-panels,
+  .gdh-ready .gdh-panel,
+  .gdh-ready .gdh-panel.gdh-active,
+  .gdh-card,
+  .gd-homepage a.gdh-btn,
+  .gd-homepage .gdh-start-links a,
+  .gd-homepage .gd-hero > #gdh-backdrop {
+    transition: none;
+  }
+
+  .gdh-playing .gdh-tab[aria-selected="true"] .gdh-tab-progress {
+    animation: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .gdh-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.9rem;
+  }
+
+  .gdh-stat:nth-child(3) {
+    border-left: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .gdh-tab {
+    padding: 0.4rem 0.6rem;
+  }
+
+  .gdh-tab-name {
+    display: none;
+  }
+
+  .gdh-tab[aria-selected="true"] .gdh-tab-name {
+    display: inline;
+  }
+
+  .gdh-panel :is(.cell-output-display, .cell-output-stdout) {
+    margin: 0.6rem 0.5rem 0.4rem;
+  }
+
+  .gdh-new-count {
+    display: none;
+  }
+
+  .gdh-start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gdh-start-links {
+    margin-right: 0;
+  }
+}
