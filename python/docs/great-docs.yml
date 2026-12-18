@@ -7,6 +7,14 @@ site_url: "https://rich-iannone.github.io/trialforge/"
 
 dynamic: true
 
+# The homepage is index.qmd, with the name and tagline in a hero above it (homepage.js colors
+# "forge" in the name, and backdrop.js draws swimmer plots behind it)
+homepage: index
+hero:
+  enabled: true
+  tagline: "Synthetic CDISC clinical trials, from the protocol to define.xml"
+  badges: false
+
 # The package root (python/) isn't the repository root, so name the source directory for the
 # reference's source links.
 source:
