@@ -4,7 +4,7 @@
 //! on-treatment records) and the Snellen category and criterion flags of the letters score.
 //! Every OE visual-acuity record must appear in both scales.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 use trialforge_core::{Dataset, Date};
 
@@ -76,7 +76,7 @@ pub(crate) fn run(sdtm: &[Dataset], adam: &[Dataset], r: &mut Report) {
         .filter_map(|i| Some((su[i].as_deref()?, (sdt[i], edt[i]))))
         .collect();
     // Source assessments by (subject, parameter): letters, date, visit, visit number.
-    let mut source: HashMap<(&str, &str), Vec<Assessment<'_>>> = HashMap::new();
+    let mut source: BTreeMap<(&str, &str), Vec<Assessment<'_>>> = BTreeMap::new();
     let (Some(u), Some(cd), Some(v), Some(dtc), Some(lat), Some(visit), Some(vn)) = (
         oe.c("USUBJID"),
         oe.c("OETESTCD"),

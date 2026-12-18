@@ -27,8 +27,8 @@ struct Visit {
 }
 
 /// TR grouped by subject and visit number.
-fn tr_visits<'a>(tr: &T<'a>) -> HashMap<&'a str, BTreeMap<i64, Visit>> {
-    let mut out: HashMap<&str, BTreeMap<i64, Visit>> = HashMap::new();
+fn tr_visits<'a>(tr: &T<'a>) -> BTreeMap<&'a str, BTreeMap<i64, Visit>> {
+    let mut out: BTreeMap<&str, BTreeMap<i64, Visit>> = BTreeMap::new();
     let (Some(u), Some(grp), Some(test), Some(lnk), Some(orres), Some(val), Some(vn), Some(dtc)) = (
         tr.c("USUBJID"),
         tr.c("TRGRPID"),
@@ -437,7 +437,7 @@ pub(crate) fn l2(sdtm: &[Dataset], adam: &[Dataset], r: &mut Report) {
             }
         }
         let none = Vec::new();
-        let expected: HashMap<&str, Expected> = (0..sl.n())
+        let expected: BTreeMap<&str, Expected> = (0..sl.n())
             .filter_map(|i| {
                 let x = slu[i].as_deref()?;
                 let all = ovr.get(x).unwrap_or(&none);
@@ -475,7 +475,7 @@ pub(crate) fn l2(sdtm: &[Dataset], adam: &[Dataset], r: &mut Report) {
     }
 }
 
-fn check_adrs(adrs: &T<'_>, expected: &HashMap<&str, Expected>, r: &mut Report) {
+fn check_adrs(adrs: &T<'_>, expected: &BTreeMap<&str, Expected>, r: &mut Report) {
     const L: Level = Level::L2;
     let (Some(u), Some(pc), Some(avalc), Some(adt)) = (
         adrs.c("USUBJID"),
@@ -562,7 +562,7 @@ fn check_adrs(adrs: &T<'_>, expected: &HashMap<&str, Expected>, r: &mut Report) 
     }
 }
 
-fn check_adtte(adtte: &T<'_>, expected: &HashMap<&str, Expected>, r: &mut Report) {
+fn check_adtte(adtte: &T<'_>, expected: &BTreeMap<&str, Expected>, r: &mut Report) {
     const L: Level = Level::L2;
     let (Some(u), Some(pc), Some(aval), Some(adt), Some(cnsr), Some(start)) = (
         adtte.c("USUBJID"),

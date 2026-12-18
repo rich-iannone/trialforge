@@ -62,7 +62,7 @@ pub(crate) fn l1(sdtm: &[Dataset], r: &mut Report) {
     ) else {
         return;
     };
-    let mut subjects: HashMap<&str, BTreeMap<i64, Visit>> = HashMap::new();
+    let mut subjects: BTreeMap<&str, BTreeMap<i64, Visit>> = BTreeMap::new();
     for i in 0..tr.n() {
         let (Some(x), Some(v)) = (u[i].as_deref(), vn[i]) else {
             continue;

@@ -1,6 +1,6 @@
 //! L1: referential and temporal checks across domains.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use trialforge_core::{Dataset, Date, study_day};
 
@@ -34,7 +34,7 @@ pub(crate) fn run(sdtm: &[Dataset], adam: &[Dataset], r: &mut Report) {
         col("RFPENDTC"),
         col("DTHDTC"),
     );
-    let refs: HashMap<&str, Ref> = (0..dm.n())
+    let refs: BTreeMap<&str, Ref> = (0..dm.n())
         .filter_map(|i| {
             Some((
                 u[i].as_deref()?,
@@ -119,7 +119,7 @@ fn day_pairs(t: &T<'_>) -> Vec<(String, String)> {
     out
 }
 
-fn study_days(t: &T<'_>, refs: &HashMap<&str, Ref>, r: &mut Report) {
+fn study_days(t: &T<'_>, refs: &BTreeMap<&str, Ref>, r: &mut Report) {
     let Some(u) = t.c("USUBJID") else { return };
     for (dy, dtc) in day_pairs(t) {
         let (days, dates) = (t.i(&dy).unwrap_or_default(), t.d(&dtc).unwrap_or_default());
@@ -168,7 +168,7 @@ fn start_end(t: &T<'_>, r: &mut Report) {
     }
 }
 
-fn within_participation(t: &T<'_>, refs: &HashMap<&str, Ref>, r: &mut Report) {
+fn within_participation(t: &T<'_>, refs: &BTreeMap<&str, Ref>, r: &mut Report) {
     let p = t.name();
     if matches!(
         p,
@@ -221,7 +221,7 @@ fn within_participation(t: &T<'_>, refs: &HashMap<&str, Ref>, r: &mut Report) {
     }
 }
 
-fn exposure(sdtm: &[Dataset], refs: &HashMap<&str, Ref>, r: &mut Report) {
+fn exposure(sdtm: &[Dataset], refs: &BTreeMap<&str, Ref>, r: &mut Report) {
     let Some(ex) = get(sdtm, "EX") else { return };
     let (Some(u), Some(st), Some(en)) = (ex.c("USUBJID"), ex.d("EXSTDTC"), ex.d("EXENDTC")) else {
         return;
@@ -481,7 +481,7 @@ fn supp(sdtm: &[Dataset], r: &mut Report) {
     }
 }
 
-fn baseline_flags(sdtm: &[Dataset], refs: &HashMap<&str, Ref>, r: &mut Report) {
+fn baseline_flags(sdtm: &[Dataset], refs: &BTreeMap<&str, Ref>, r: &mut Report) {
     for name in ["LB", "VS"] {
         let Some(t) = get(sdtm, name) else { continue };
         let fl = format!("{name}LOBXFL");
@@ -544,7 +544,7 @@ fn disposition(sdtm: &[Dataset], r: &mut Report) {
         };
         *counts.entry((x, what)).or_default() += 1;
     }
-    let subjects: HashSet<&str> = u.iter().flatten().map(String::as_str).collect();
+    let subjects: BTreeSet<&str> = u.iter().flatten().map(String::as_str).collect();
     for x in subjects {
         for (what, exactly_one) in [
             ("RANDOMIZED", true),

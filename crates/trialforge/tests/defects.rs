@@ -197,6 +197,24 @@ fn defects_are_deterministic_and_independent() {
     assert_eq!(none, clean);
 }
 
+/// The findings come in the same order every time (std's hash maps are seeded per map, so a check
+/// that reports while iterating one would differ from run to run, and `run()`'s cap would keep a
+/// different subset).
+#[test]
+fn findings_are_in_a_fixed_order() {
+    for (archetype, _) in ARCHETYPES {
+        let s = study(archetype, &opts(60, 1, every_type(json!(4)))).unwrap();
+        let first = trialforge::verify(&s);
+        for _ in 0..3 {
+            assert_eq!(
+                trialforge::verify(&s).findings,
+                first.findings,
+                "{archetype}"
+            );
+        }
+    }
+}
+
 #[test]
 fn manifest_table_and_files() {
     let s = study(

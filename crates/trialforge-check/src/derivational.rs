@@ -1,6 +1,6 @@
 //! L2: ADaM recomputed from SDTM (independently of `trialforge-adam`) and compared.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 use trialforge_cdisc::TEAE_WINDOW_DAYS;
 use trialforge_core::{Dataset, Date};
@@ -392,7 +392,7 @@ fn basic(b: &T<'_>, s: &T<'_>, src: &str, adam: &[Dataset], r: &mut Report) {
     }
 
     // Baseline: the last record on or before TRTSDT per subject and parameter.
-    let mut groups: HashMap<(&str, &str), Vec<usize>> = HashMap::new();
+    let mut groups: BTreeMap<(&str, &str), Vec<usize>> = BTreeMap::new();
     for i in 0..b.n() {
         if let (Some(x), Some(p)) = (u[i].as_deref(), pc[i].as_deref()) {
             groups.entry((x, p)).or_default().push(i);

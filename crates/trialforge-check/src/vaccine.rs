@@ -395,7 +395,7 @@ fn adface(sdtm: &[Dataset], adam: &[Dataset], r: &mut Report) {
         return;
     };
     let mut maxima = 0;
-    let mut event: HashMap<(&str, String, &str), (bool, bool)> = HashMap::new();
+    let mut event: BTreeMap<(&str, String, &str), (bool, bool)> = BTreeMap::new();
     for i in 0..ad.n() {
         let (Some(x), Some(p), Some(name), Some(rf)) = (
             u[i].as_deref(),

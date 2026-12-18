@@ -7,7 +7,7 @@
 //!   95th; and every post-baseline height has its annualized velocity, `(height − baseline
 //!   height) / (days between them / 365.25)`.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 use trialforge_cdisc::growth::{Measure, lms};
 use trialforge_core::{Dataset, Date, math};
@@ -95,7 +95,7 @@ pub(crate) fn run(sdtm: &[Dataset], adam: &[Dataset], r: &mut Report) {
     ) else {
         return;
     };
-    let mut heights: HashMap<&str, Vec<(Date, i64, f64)>> = HashMap::new();
+    let mut heights: BTreeMap<&str, Vec<(Date, i64, f64)>> = BTreeMap::new();
     for i in 0..vs.n() {
         let (Some(x), Some(t), Some(v), Some(d), Some(q)) =
             (vu[i].as_deref(), vt[i].as_deref(), vv[i], vd[i], vq[i])
