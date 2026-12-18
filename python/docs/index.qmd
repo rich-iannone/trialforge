@@ -1,48 +1,63 @@
 ---
 title: ""
+jupyter: python3
 toc: false
 ---
+
+trialforge generates synthetic CDISC clinical-trial data: a complete mock study, from the trial
+design datasets through SDTM and ADaM to a Define-XML 2.1 `define.xml`, in one call. Pick a kind of
+study, set its controls in clinical terms (a hazard ratio, a median, a response rate), and
+trialforge builds a study that hits them, checks it, and tells you what it realized.
+
+```{=html}
+<link rel="stylesheet" href="assets/homepage/homepage.css">
+<script src="assets/homepage/homepage.js" defer></script>
+<script src="assets/homepage/backdrop.js" defer></script>
+```
 
 ```{python}
 #| echo: false
 #| output: false
-import great_docs as gd
+import great_docs as gd_docs
 
-gd.enable_tbl_preview(n_head=5, n_tail=0)
+gd_docs.enable_tbl_preview(n_head=5, n_tail=3)
 ```
 
-## Synthetic CDISC clinical-trial data
+::: {.gdh-cta}
+[Get started](user_guide/02-quick-start.qmd){.gdh-btn .gdh-btn-primary}
+[Read the User Guide](user_guide/00-get-started.qmd){.gdh-btn}
+[Browse the reference](reference/index.qmd){.gdh-btn}
 
-trialforge generates complete mock clinical studies: the trial design datasets, SDTM, ADaM and a
-Define-XML 2.1 `define.xml` for each standard. You choose a study type (an *archetype*) and set
-interpretable controls (the indication, the treatment duration, a target hazard ratio or response
-rate), and trialforge simulates the subjects and writes their data the way a real study would.
+```{=html}
+<button type="button" class="gdh-install" data-copy='pip install "trialforge[pl]"' aria-label="Copy the install command">
+  <code><span class="gdh-prompt">$</span> pip install "trialforge[pl]"</code>
+  <i class="bi bi-clipboard" aria-hidden="true"></i>
+</button>
+```
+:::
 
-Synthetic data is useful wherever real patient data can't go: testing a validation pipeline,
-building and demonstrating TLF programs, teaching CDISC standards, or exercising tools on study
-designs you don't have data for.
+```{=html}
+<div class="gdh-stats" role="list">
+  <div class="gdh-stat" role="listitem"><span class="gdh-stat-num" data-count="13">13</span><span class="gdh-stat-label">study archetypes</span></div>
+  <div class="gdh-stat" role="listitem"><span class="gdh-stat-num" data-count="28">28</span><span class="gdh-stat-label">SDTM datasets</span></div>
+  <div class="gdh-stat" role="listitem"><span class="gdh-stat-num" data-count="16">16</span><span class="gdh-stat-label">ADaM datasets</span></div>
+  <div class="gdh-stat" role="listitem"><span class="gdh-stat-num" data-count="10">10</span><span class="gdh-stat-label">kinds of seeded defect</span></div>
+</div>
+```
 
-> **Status: alpha.** The API may change between releases.
+## A study, one step at a time {.gdh-heading}
 
-## Why trialforge?
+A 12-week, placebo-controlled hypertension study of 300 subjects, from the call that generates it
+to the files a submission would have. Step through it to see what each part holds; the new lines
+of code are highlighted.
 
-- **Complete studies**: trial design (TA, TE, TV, TI, TS), SDTM and ADaM for thirteen study
-types, from a parallel-group hypertension study to oncology, pharmacokinetics, vaccines and
-ophthalmology.
-- **Verified output**: every study passes trialforge's structural, referential and derivational
-checks before it is returned, and its ADaM matches admiral: admiral and its extensions re-derive
-it from trialforge's SDTM with no differences. PK parameters match PKNCA.
-- **Interpretable controls**: where a control is a clinical target (a median, hazard ratio or
-response rate), trialforge calibrates its latent model to it and reports the target next to the
-value the study realized.
-- **Reproducible**: the same archetype, controls and seed give byte-identical files on every
-platform, from Python and from [R](r/index.html).
-- **Seeded defects**: corrupt a verified study on purpose, with a record of every change, and
-score how many a validator finds.
+::::: {.gdh-stepper #gdh-stepper}
 
-## A first look
+:::: {.gdh-step}
+[Generate]{.gdh-step-name}
 
-Generate a 12-week hypertension study with 300 subjects:
+One call builds the whole study: the trial design datasets, eleven SDTM datasets and four ADaM
+datasets, every one of them checked before [`study()`](reference/study.qmd) returns.
 
 ```{python}
 import trialforge as tf
@@ -50,25 +65,586 @@ import trialforge as tf
 trial = tf.study("parallel_continuous", n=300, seed=1, indication="hypertension", weeks=12)
 trial
 ```
+::::
 
-`trial.sdtm` and `trial.adam` map dataset names to DataFrames (Polars by default):
+:::: {.gdh-step}
+[SDTM]{.gdh-step-name}
+
+The tabulation datasets come back as Polars DataFrames (or pandas, or PyArrow, with `output=`{.gd-no-link}).
+Here are the adverse events, coded with MedDRA's System Organ Class and Preferred Term names.
 
 ```{python}
-trial.sdtm["DM"].select("USUBJID", "AGE", "SEX", "RACE", "ARM", "RFSTDTC")
+import trialforge as tf
+
+trial = tf.study("parallel_continuous", n=300, seed=1, indication="hypertension", weeks=12)
+trial.sdtm["AE"].select("USUBJID", "AEDECOD", "AEBODSYS", "AESEV", "AESTDTC", "AEENDTC")
 ```
+::::
 
-The truth manifest records what the study was built to show and what it realized:
+:::: {.gdh-step}
+[ADaM]{.gdh-step-name}
+
+The analysis datasets are derived from the SDTM as admiral would derive them. The change in
+systolic blood pressure at week 12, by treatment:
 
 ```{python}
+import polars as pl
+import trialforge as tf
+
+trial = tf.study("parallel_continuous", n=300, seed=1, indication="hypertension", weeks=12)
+sbp = trial.adam["ADVS"].filter(
+    pl.col("PARAMCD") == "SYSBP", pl.col("AVISIT") == "WEEK 12", pl.col("ANL01FL") == "Y"
+)
+sbp.group_by("TRTP").agg(n=pl.len(), mean_chg=pl.col("CHG").mean().round(1)).sort("TRTP")
+```
+::::
+
+:::: {.gdh-step}
+[Truth]{.gdh-step-name}
+
+The study was built to show a treatment difference of 8 mmHg, and its truth manifest says what
+it realized: a sample of 300 subjects lands near the target, as a real trial would.
+
+```{python}
+import trialforge as tf
+
+trial = tf.study("parallel_continuous", n=300, seed=1, indication="hypertension", weeks=12)
 endpoint = trial.truth["endpoint"]
 {k: endpoint[k] for k in ("target_difference", "realized_difference")}
 ```
+::::
 
-Write it out as a submission-style package, with XPT files and a `define.xml` for SDTM and ADaM:
+:::: {.gdh-step}
+[Verify]{.gdh-step-name}
 
-```python
-trial.write_submission("out/")
+The checks that ran before the study was returned run again on demand: structure, consistency
+across domains, and the ADaM recomputed from the SDTM by independent code.
+
+```{python}
+import trialforge as tf
+
+trial = tf.study("parallel_continuous", n=300, seed=1, indication="hypertension", weeks=12)
+trial.verify()
+```
+::::
+
+:::: {.gdh-step}
+[Write]{.gdh-step-name}
+
+Write it out as a submission would have it: an XPT file per dataset and a `define.xml` for each
+standard, with the truth manifest beside them.
+
+```{python}
+import tempfile
+import trialforge as tf
+
+trial = tf.study("parallel_continuous", n=300, seed=1, indication="hypertension", weeks=12)
+out = tempfile.mkdtemp()
+for path in trial.write_submission(out):
+    print(path.relative_to(out))
+```
+::::
+
+:::::
+
+[Quick start →](user_guide/02-quick-start.qmd){.gdh-more}
+[How trialforge simulates a study →](user_guide/03-simulation.qmd){.gdh-more}
+[Writing files →](user_guide/07-writing-files.qmd){.gdh-more}
+
+## Thirteen kinds of study {.gdh-heading}
+
+Each archetype is a study design with its own processes, datasets and controls. Pick one to see
+something it generates that the others don't.
+
+::::: {.gdh-switch #gdh-archetypes}
+
+:::: {.gdh-option}
+[Parallel group]{.gdh-option-name}
+
+`parallel_continuous`{.gd-no-link}: a randomized study with a continuous endpoint, in type 2
+diabetes, hypertension or obesity. Here, a year of an obesity drug, and the percent change in
+body weight:
+
+```{python}
+obesity = tf.study("parallel_continuous", n=300, seed=1, indication="obesity", weeks=52)
+weight = obesity.adam["ADVS"].filter(
+    pl.col("PARAMCD") == "WEIGHT", pl.col("AVISIT") == "WEEK 52", pl.col("ANL01FL") == "Y"
+)
+weight.group_by("TRTP").agg(n=pl.len(), mean_pchg=pl.col("PCHG").mean().round(1)).sort("TRTP")
+```
+::::
+
+:::: {.gdh-option}
+[Dose ranging]{.gdh-option-name}
+
+`dose_ranging_ph2`{.gd-no-link}: a phase 2 study of six doses on a sigmoid Emax dose-response,
+which the truth manifest refits. The mean change in HbA1c by dose:
+
+```{python}
+ranging = tf.study("dose_ranging_ph2", seed=1)
+pl.DataFrame(ranging.truth["dose_response"]["arms"])
+```
+::::
+
+:::: {.gdh-option}
+[CV outcomes]{.gdh-option-name}
+
+`cv_outcomes`{.gd-no-link}: an event-driven cardiovascular outcomes trial, ending at a target
+number of events. The adjudicated MIs, strokes and deaths are in CE:
+
+```{python}
+cvot = tf.study("cv_outcomes", n=1500, seed=1)
+cvot.sdtm["CE"].select("USUBJID", "CETERM", "CECAT", "CESTDTC", "CESTDY")
+```
+::::
+
+:::: {.gdh-option}
+[Alzheimer's]{.gdh-option-name}
+
+`cns_alzheimers`{.gd-no-link}: ADAS-Cog item responses from an IRT model of cognitive decline. Each
+subject's eleven items at baseline, in FT:
+
+```{python}
+alzheimers = tf.study("cns_alzheimers", seed=1)
+ft = alzheimers.sdtm["FT"].filter(pl.col("VISIT") == "BASELINE")
+ft.select("USUBJID", "FTTESTCD", "FTTEST", "FTORRES")
+```
+::::
+
+:::: {.gdh-option}
+[Solid tumors]{.gdh-option-name}
+
+`oncology_solid_tumor`{.gd-no-link}: RECIST 1.1 tumor assessments, with progression and death
+linked by a copula. The target, non-target and overall responses at each visit, in RS:
+
+```{python}
+tumor = tf.study("oncology_solid_tumor", seed=1)
+tumor.sdtm["RS"].select("USUBJID", "VISIT", "RSTESTCD", "RSORRES", "RSDY")
+```
+::::
+
+:::: {.gdh-option}
+[Lymphoma]{.gdh-option-name}
+
+`heme_lymphoma`{.gd-no-link}: relapsed or refractory DLBCL, under the Lugano 2014 criteria. Each
+visit has a CT and a PET-CT response:
+
+```{python}
+lymphoma = tf.study("heme_lymphoma", seed=1)
+lymphoma.sdtm["RS"].select("USUBJID", "VISIT", "RSTESTCD", "RSSCAT", "RSORRES")
+```
+::::
+
+:::: {.gdh-option}
+[First in human]{.gdh-option-name}
+
+`phase1_sad_mad`{.gd-no-link}: single and multiple ascending doses, with population-PK
+concentrations in PC and their non-compartmental analysis in PP:
+
+```{python}
+pk = tf.study("phase1_sad_mad", seed=1)
+pk.sdtm["PP"].select("USUBJID", "PPTESTCD", "PPTEST", "PPSTRESN", "PPSTRESU")
+```
+::::
+
+:::: {.gdh-option}
+[Bioequivalence]{.gdh-option-name}
+
+`crossover_be`{.gd-no-link}: a 2x2 or replicate crossover study, with periods and washouts. The
+truth manifest has the bioequivalence analysis, each parameter's geometric mean ratio and its 90%
+confidence interval:
+
+```{python}
+be = tf.study("crossover_be", seed=1).truth["bioequivalence"]
+pl.DataFrame([{"param": p, **be[p]} for p in ("AUCIFO", "AUCLST", "CMAX")])
+```
+::::
+
+:::: {.gdh-option}
+[Dose escalation]{.gdh-option-name}
+
+`dose_escalation`{.gd-no-link}: a 3+3, BOIN or mTPI-2 design, each cohort's dose chosen from the
+DLTs before it. Here are the DLTs of a 30-subject BOIN escalation, in ADAE:
+
+```{python}
+escalation = tf.study("dose_escalation", n=30, seed=1)
+dlts = escalation.adam["ADAE"].filter(pl.col("DLTFL") == "Y")
+dlts.select("USUBJID", "TRTA", "AEDECOD", "ASEV", "ASTDY")
+```
+::::
+
+:::: {.gdh-option}
+[Growth]{.gdh-option-name}
+
+`pediatric_growth`{.gd-no-link}: once-weekly vs. daily growth hormone in children, with height and
+weight placed on the CDC 2000 growth charts. The height velocity over the year:
+
+```{python}
+growth = tf.study("pediatric_growth", seed=1)
+htvel = growth.adam["ADVS"].filter(pl.col("PARAMCD") == "HTVEL", pl.col("AVISIT") == "WEEK 52")
+htvel.group_by("TRTP").agg(n=pl.len(), cm_per_year=pl.col("AVAL").mean().round(2)).sort("TRTP")
+```
+::::
+
+:::: {.gdh-option}
+[COPD]{.gdh-option-name}
+
+`respiratory_exacerbation`{.gd-no-link}: negative binomial exacerbations and FEV1. Each arm's
+exacerbations, years of follow-up and rate:
+
+```{python}
+copd = tf.study("respiratory_exacerbation", seed=1)
+realized = copd.truth["exacerbations"]["realized"]
+pl.DataFrame([{"arm": arm, **values} for arm, values in realized.items()])
+```
+::::
+
+:::: {.gdh-option}
+[Vaccines]{.gdh-option-name}
+
+`vaccine`{.gd-no-link}: a one- or two-dose vaccine study, with antibody titers and 7-day
+reactogenicity diaries. The neutralizing antibody titers by visit, in ADIS:
+
+```{python}
+vaccine = tf.study("vaccine", seed=1)
+titers = vaccine.adam["ADIS"].filter(pl.col("PARAMCD") == "MBNAB")
+titers.select("USUBJID", "TRTP", "AVISIT", "AVAL", "CRIT1FL")
+```
+::::
+
+:::: {.gdh-option}
+[Ophthalmology]{.gdh-option-name}
+
+`ophthalmology`{.gd-no-link}: intravitreal Drug A in neovascular AMD, with visual acuity and
+retinal thickness in each eye. The change in the study eye's letters read, at week 48:
+
+```{python}
+eyes = tf.study("ophthalmology", seed=1)
+bcva = eyes.adam["ADBCVA"].filter(pl.col("PARAMCD") == "SBCVA", pl.col("AVISIT") == "Week 48")
+bcva.group_by("TRTP").agg(n=pl.len(), mean_chg=pl.col("CHG").mean().round(1)).sort("TRTP")
+```
+::::
+
+:::::
+
+[Archetypes and controls →](user_guide/04-archetypes.qmd){.gdh-more}
+
+## Built to a target {.gdh-heading}
+
+Many controls are clinical targets: a median survival, a hazard ratio, a response rate, a number
+of events. trialforge calibrates the latent model behind a study so that it hits them, and the
+truth manifest reports each target next to what the study realized. Here's an oncology study of
+400 subjects, designed for an overall-survival hazard ratio of 0.7:
+
+```{=html}
+<div class="gdh-figure">
+  <img class="gdh-light" src="assets/homepage/truth.light.svg" alt="Kaplan-Meier curves of overall and progression-free survival by arm with their medians, and a waterfall plot of each subject's best change in tumor size. Beside them, each target next to what the study realized: an overall survival hazard ratio of 0.70 (realized 0.62, with a 95 percent confidence interval of 0.47 to 0.83), a control median of 15.0 months (15.3), a progression-free survival hazard ratio of 0.65 (0.58) and control median of 4.5 months (5.5), and confirmed response rates of 40 and 20 percent (46 and 18 percent).">
+  <img class="gdh-dark" src="assets/homepage/truth.dark.svg" alt="" aria-hidden="true">
+</div>
 ```
 
-The [user guide](user-guide/get-started.qmd) explains each step, and the
-[reference](reference/) documents every function.
+The realized values differ from the targets as a real trial's would: the targets are what the
+study was designed under, and 400 subjects are a sample. The manifest, and the ADaM it agrees with:
+
+::::: {.gdh-switch #gdh-truth}
+
+:::: {.gdh-option}
+[Targets]{.gdh-option-name}
+
+The targets the latent model was calibrated to, the defaults among them:
+
+```{python}
+oncology = tf.study("oncology_solid_tumor", n=400, seed=1, os_hr=0.7, orr=[0.4, 0.2])
+oncology.truth["targets"]
+```
+::::
+
+:::: {.gdh-option}
+[Overall survival]{.gdh-option-name}
+
+Each arm's events and Kaplan-Meier median, and the stratified Cox model's hazard ratio:
+
+```{python}
+oncology.truth["overall_survival"]
+```
+::::
+
+:::: {.gdh-option}
+[Response]{.gdh-option-name}
+
+The confirmed objective response rates, by RECIST 1.1:
+
+```{python}
+oncology.truth["confirmed_orr"]
+```
+::::
+
+:::: {.gdh-option}
+[ADTTE]{.gdh-option-name}
+
+The time-to-event dataset the manifest's analysis can be reproduced from, following admiralonco's
+templates:
+
+```{python}
+adtte = oncology.adam["ADTTE"].filter(pl.col("PARAMCD") == "OS")
+adtte.select("USUBJID", "TRT01P", "PARAMCD", "AVAL", "CNSR", "EVNTDESC")
+```
+::::
+
+:::::
+
+[The truth manifest →](user_guide/05-truth.qmd){.gdh-more}
+[Checking an analysis →](user_guide/06-analysis.qmd){.gdh-more}
+
+## Seeded defects, to test a validator {.gdh-heading}
+
+A clean study is a poor test of a validation pipeline: there's nothing to find. With
+`defects=`{.gd-no-link}, trialforge generates and verifies the clean study, then corrupts copies of
+its datasets and records every change: where it is, what it was, and which findings a validator
+should report.
+
+::::: {.gdh-switch #gdh-defects}
+
+:::: {.gdh-option}
+[The defects]{.gdh-option-name}
+
+The `"realistic"` profile, in the hypertension study. The manifest has a row per defect:
+
+```{python}
+dirty = tf.study("parallel_continuous", n=300, seed=1, defects="realistic")
+dirty.defects
+```
+::::
+
+:::: {.gdh-option}
+[The findings]{.gdh-option-name}
+
+What trialforge's own checks find in the corrupted datasets (a defect can cause more than one
+finding):
+
+```{python}
+report = dirty.verify()
+pl.DataFrame(report.findings)
+```
+::::
+
+:::: {.gdh-option}
+[The score]{.gdh-option-name}
+
+[`score()`](reference/Study.score.qmd) matches any validator's findings to the manifest, overall
+and per defect type:
+
+```{python}
+import dataclasses
+
+score = dirty.score(report)
+pl.DataFrame([{"type": k, **dataclasses.asdict(v)} for k, v in score.by_type.items()])
+```
+::::
+
+:::::
+
+[Seeded defects →](user_guide/09-defects.qmd){.gdh-more}
+[Verification →](user_guide/08-verification.qmd){.gdh-more}
+
+## Python, R and the command line {.gdh-heading}
+
+The R package has the same functions, and the same seed and controls give the same subjects, down
+to the bytes of the XPT files. A study can also be a spec file, in YAML or JSON, which any of the
+three can generate.
+
+::::: {.gdh-switch #gdh-languages}
+
+:::: {.gdh-option}
+[Python]{.gdh-option-name}
+
+```{python}
+trial = tf.study("parallel_continuous", n=300, seed=1, indication="hypertension", weeks=12)
+sbp = trial.adam["ADVS"].filter(
+    pl.col("PARAMCD") == "SYSBP", pl.col("AVISIT") == "WEEK 12", pl.col("ANL01FL") == "Y"
+)
+sbp.group_by("TRTP").agg(n=pl.len(), mean_chg=pl.col("CHG").mean().round(1)).sort("TRTP")
+```
+::::
+
+:::: {.gdh-option}
+[R]{.gdh-option-name}
+
+```r
+library(trialforge)
+library(dplyr)
+
+trial <- study("parallel_continuous", n = 300, seed = 1, indication = "hypertension", weeks = 12)
+
+as_tibble(trial$adam$ADVS) |>
+  filter(PARAMCD == "SYSBP", AVISIT == "WEEK 12", ANL01FL == "Y") |>
+  summarise(n = n(), mean_chg = round(mean(CHG), 1), .by = TRTP)
+```
+
+```text
+# A tibble: 2 × 3
+  TRTP             n mean_chg
+  <chr>        <int>    <dbl>
+1 Drug A 10 mg   147    -13
+2 Placebo        145     -5.7
+```
+::::
+
+:::: {.gdh-option}
+[A spec file]{.gdh-option-name}
+
+```yaml
+spec_version: 0
+study:
+  archetype: parallel_continuous
+  studyid: HTN001
+  seed: 20261013
+population:
+  n: 240
+controls:
+  indication: hypertension
+  weeks: 12
+  change: [-4, -11]
+  dropout_rate: 0.12
+```
+
+```bash
+trialforge generate examples/hypertension.yaml -o out/
+```
+::::
+
+:::::
+
+[Study specs →](user_guide/10-study-specs.qmd){.gdh-more}
+[Reproducibility →](user_guide/11-reproducibility.qmd){.gdh-more}
+
+## Everything a mock study needs {.gdh-heading}
+
+:::: {.gdh-cards}
+
+::: {.gdh-card}
+[<i class="bi bi-collection"></i>]{.gdh-card-icon}
+
+#### Complete studies
+
+Trial design (TA, TE, TV, TI, TS), the core SDTM domains and ADaM datasets, and each archetype's
+own, from tumor assessments to PK and antibody titers.
+
+[How trialforge simulates a study →](user_guide/03-simulation.qmd)
+:::
+
+::: {.gdh-card}
+[<i class="bi bi-bullseye"></i>]{.gdh-card-icon}
+
+#### Built to a target
+
+Medians, hazard ratios, response rates and event counts, calibrated, and reported next to what
+the study realized.
+
+[The truth manifest →](user_guide/05-truth.qmd)
+:::
+
+::: {.gdh-card}
+[<i class="bi bi-shield-check"></i>]{.gdh-card-icon}
+
+#### Verified, every time
+
+Structure, cross-domain consistency and every derivation are checked before a study is
+returned, and Pointblank's SDTMIG rules on request.
+
+[Verification →](user_guide/08-verification.qmd)
+:::
+
+::: {.gdh-card}
+[<i class="bi bi-check2-all"></i>]{.gdh-card-icon}
+
+#### Agrees with admiral
+
+admiral and its extensions re-derive the ADaM from the SDTM with no differences, and PKNCA
+recomputes the PK parameters.
+
+[Why the checks are independent →](user_guide/08-verification.qmd#why-the-checks-are-independent)
+:::
+
+::: {.gdh-card}
+[<i class="bi bi-bug"></i>]{.gdh-card-icon}
+
+#### Seeded defects
+
+Bad dates, duplicate keys, wrong terminology, wrong derivations: injected on request, recorded,
+and scored against a validator's findings.
+
+[Seeded defects →](user_guide/09-defects.qmd)
+:::
+
+::: {.gdh-card}
+[<i class="bi bi-file-earmark-zip"></i>]{.gdh-card-icon}
+
+#### Submission files
+
+SAS XPT v5, CSV, Dataset-JSON 1.1 and Parquet, and a Define-XML 2.1 `define.xml` for each
+standard.
+
+[Writing files →](user_guide/07-writing-files.qmd)
+:::
+
+::: {.gdh-card}
+[<i class="bi bi-repeat"></i>]{.gdh-card-icon}
+
+#### Deterministic
+
+Every draw comes from a seeded, addressed stream: the same study on every platform, and adding
+an AE term doesn't shift the rest.
+
+[Reproducibility →](user_guide/11-reproducibility.qmd)
+:::
+
+::: {.gdh-card}
+[<i class="bi bi-file-earmark-code"></i>]{.gdh-card-icon}
+
+#### Study specs
+
+A study as a YAML or JSON file, validated against a JSON Schema, for Python, R and the command
+line alike.
+
+[Study specs →](user_guide/10-study-specs.qmd)
+:::
+
+::: {.gdh-card}
+[<i class="bi bi-arrow-left-right"></i>]{.gdh-card-icon}
+
+#### Python and R
+
+The same functions and the same data in both, with Polars, pandas or PyArrow in Python, and data
+frames with labels in R.
+
+[The R package →](r/index.html)
+:::
+
+::::
+
+## Get started {.gdh-heading}
+
+:::: {.gdh-start}
+
+::: {.gdh-start-text}
+Install trialforge from PyPI:
+
+```bash
+pip install "trialforge[pl]"
+```
+
+The `pl`{.gd-no-link} extra installs Polars, the default output backend; use `pd`{.gd-no-link}
+for pandas or `pa`{.gd-no-link} for PyArrow, and add `verify`{.gd-no-link} for Pointblank's
+conformance rules. Then take the [Quick start](user_guide/02-quick-start.qmd), a short tour of a
+generated study. trialforge is in alpha: the API may change between releases.
+:::
+
+::: {.gdh-start-links}
+[<i class="bi bi-rocket-takeoff"></i> Quick start](user_guide/02-quick-start.qmd)
+[<i class="bi bi-book"></i> User Guide](user_guide/00-get-started.qmd)
+[<i class="bi bi-code-square"></i> Python reference](reference/index.qmd)
+[<i class="bi bi-r-circle"></i> R reference](r/index.html)
+:::
+
+::::
